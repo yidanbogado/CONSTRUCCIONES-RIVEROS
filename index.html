@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Construcciones Riveros</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
       background: #f5f4f0;
@@ -16,14 +19,15 @@
     .card {
       background: #ffffff;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       border-radius: 16px;
       padding: 24px 20px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
     .logo {
       max-width: 240px;
+      width: 100%;
       height: auto;
       margin-bottom: 20px;
     }
@@ -31,11 +35,48 @@
       text-align: left;
       border: 1.5px solid #e08a2e;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 6px 14px;
       margin-bottom: 20px;
-      line-height: 1.7;
       font-size: 15px;
       color: #222;
+    }
+    .fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0ece6;
+    }
+    .fila:last-child {
+      border-bottom: none;
+    }
+    .texto-fila {
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .wa-link {
+      color: #0b7a3e;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+    .btn-copiar {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff7ee;
+      border: 1px solid #e08a2e;
+      color: #222;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-copiar:active {
+      background: #e08a2e;
+      color: #ffffff;
     }
     .qr-titulo {
       font-weight: bold;
@@ -56,15 +97,74 @@
 <body>
   <div class="card">
     <img src="logo.jpg" alt="Logo Construcciones Riveros" class="logo" />
+
     <div class="datos">
-      <div><strong>Nombre:</strong> Eutilio Riveros</div>
-      <div><strong>Banco:</strong> Banco continental</div>
-      <div><strong>Alias:</strong> 625086</div>
-      <div><strong>Cuenta:</strong> 2249027607</div>
-      <div><strong>Enviar comprobante al:</strong> 0981 497 460</div>
+      <div class="fila">
+        <div class="texto-fila"><strong>Nombre:</strong> Eutilio Riveros</div>
+        <button class="btn-copiar" type="button" onclick="copiarTexto('Eutilio Riveros', this)">Copiar</button>
+      </div>
+
+      <div class="fila">
+        <div class="texto-fila"><strong>Banco:</strong> Banco continental</div>
+        <button class="btn-copiar" type="button" onclick="copiarTexto('Banco continental', this)">Copiar</button>
+      </div>
+
+      <div class="fila">
+        <div class="texto-fila"><strong>Alias:</strong> 625086</div>
+        <button class="btn-copiar" type="button" onclick="copiarTexto('625086', this)">Copiar</button>
+      </div>
+
+      <div class="fila">
+        <div class="texto-fila"><strong>Cuenta:</strong> 2249027607</div>
+        <button class="btn-copiar" type="button" onclick="copiarTexto('2249027607', this)">Copiar</button>
+      </div>
+
+      <div class="fila">
+        <div class="texto-fila">
+          <strong>Enviar comprobante al:</strong>
+          <a class="wa-link" href="https://wa.me/595981497460" target="_blank" rel="noopener noreferrer">0981 497 460</a>
+        </div>
+        <button class="btn-copiar" type="button" onclick="copiarTexto('0981497460', this)">Copiar</button>
+      </div>
     </div>
+
     <div class="qr-titulo">QR Whatsapp</div>
     <img src="qr-whatsapp.jpg" alt="QR Whatsapp" class="qr-img" />
   </div>
+
+  <script>
+    function copiarTexto(texto, boton) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(() => mostrarCopiado(boton)).catch(() => copiaRespaldo(texto, boton));
+      } else {
+        copiaRespaldo(texto, boton);
+      }
+    }
+
+    function copiaRespaldo(texto, boton) {
+      const area = document.createElement('textarea');
+      area.value = texto;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try {
+        document.execCommand('copy');
+        mostrarCopiado(boton);
+      } catch (e) {
+        alert('No se pudo copiar automáticamente.');
+      }
+      document.body.removeChild(area);
+    }
+
+    function mostrarCopiado(boton) {
+      const original = boton.textContent;
+      boton.textContent = 'Copiado';
+      setTimeout(() => {
+        boton.textContent = original;
+      }, 1500);
+    }
+  </script>
 </body>
 </html>
